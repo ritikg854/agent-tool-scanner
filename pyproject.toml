@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-tool-scanner"
+version = "0.3.0"
+description = "Antivirus for AI agent tools: scans MCP servers for hidden instructions, tool poisoning and risky code"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ritik Rajesh Gupta" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["mcp", "ai-security", "prompt-injection", "llm-security", "ai-agents", "cybersecurity"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/ritikg854/agent-tool-scanner"
+Research = "https://github.com/ritikg854/agent-tool-scanner/blob/main/RESEARCH.md"
+
+[project.scripts]
+agent-tool-scanner = "scanner:main"
+
+[tool.setuptools]
+py-modules = ["scanner"]

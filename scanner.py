@@ -540,7 +540,9 @@ def print_report(target, tools, findings, color=True):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Scan AI agent tools (MCP servers) for hidden instructions and risky code.")
+    ap = argparse.ArgumentParser(prog="agent-tool-scanner",
+                                 description="Scan AI agent tools (MCP servers) for hidden instructions and risky code.")
+    ap.add_argument("--version", action="version", version=f"agent-tool-scanner {VERSION}")
     ap.add_argument("target", nargs="?", help="A tools JSON file (MCP tools/list output) or a folder of tool source code")
     ap.add_argument("--stdio", metavar="COMMAND", help="Live scan: start a local MCP server with this command (RUNS its code: use a sandbox)")
     ap.add_argument("--url", help="Live scan: a remote MCP server URL (Streamable HTTP)")
