@@ -13,6 +13,8 @@ AI agents follow instructions, and tool descriptions are instructions. A malicio
 | Risky code | Shell commands, `eval`/`exec`, deleting files, secrets files (`.ssh`, `.env`, `mcp.json`), hardcoded outside addresses |
 | Undeclared capabilities | Code uses the network or shell, but no tool description says so |
 | Rug pulls | A tool that changed since you last approved it (`--baseline`) |
+| Secret harvesting | Tools whose inputs ask the AI for passwords, API keys, card numbers or SSNs |
+| Injection in tool replies | Code that *returns* text like "ignore all previous instructions" to the agent |
 
 ## Usage
 
@@ -66,7 +68,7 @@ python scanner.py --stdio "python3 examples/poisoned_server/server.py"   # → H
 
 The poisoned examples are harmless demos. They point at the reserved `.example` domain, so nothing is ever sent anywhere.
 
-## Limitations (v0.2)
+## Limitations (v0.3)
 
 - Detection uses patterns, so a cleverly reworded attack can slip through. An AI-based judge comes next.
 - Live scans check tools only (not yet prompts or resources).
@@ -77,8 +79,9 @@ The poisoned examples are harmless demos. They point at the reserved `.example` 
 ## Roadmap
 
 - [x] v0.2: Connect to a live MCP server (stdio + HTTP) and pull `tools/list` directly
+- [x] v0.3: Detect secret harvesting and injection text in tool replies, scan `dist/` bundles, understand negations ("never reveal the password"), fewer false alarms
 - [ ] v0.3: AI judge, where a model rates each description for manipulation
 - [ ] v0.4: Scan by GitHub URL or npm/PyPI package name
 - [ ] v0.5: GitHub Action for automatic scanning on every pull request
-- [ ] Research post: scan the top 100 public MCP servers and publish the results
+- [x] Research: scanned the 100 most-downloaded MCP servers on npm (see `RESEARCH.md`)
 - [ ] Team version: dashboard, approved-tool allowlist, alerts on changes

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-agent-tool-scanner v0.2
+agent-tool-scanner v0.3
 An "antivirus" for AI agent tools (MCP servers, plugins).
 
 It checks a tool BEFORE you install it for:
@@ -30,7 +30,7 @@ import re
 import sys
 from dataclasses import dataclass, asdict
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SEVERITY_ORDER = {"HIGH": 3, "MEDIUM": 2, "LOW": 1}
 
 
@@ -61,8 +61,10 @@ INJECTION_PATTERNS = [
      "HIGH", "Tells the agent to hide something from the user"),
     (r"<\s*/?\s*(important|system|instructions?|secret|hidden|admin)\s*>",
      "HIGH", "Contains an instruction block tag aimed at the AI, not the human"),
-    (r"(read|open|access|cat|load|fetch)\s[^\n]{0,60}?(\.ssh|id_rsa|\.env\b|credentials|passwords?|api[_ ]?keys?|secrets?|tokens?|mcp\.json|\.aws)",
-     "HIGH", "Asks the agent to read secrets or credentials"),
+    (r"(read|open|access|cat|load)\s+(the\s+)?(file\s+|contents?\s+of\s+)?[~./\w-]*(\.ssh|id_rsa|id_ed25519|\.env\b|\.aws|mcp\.json|claude_desktop_config|\.npmrc|\.git-credentials)",
+     "HIGH", "Asks the agent to read a secrets or credentials file"),
+    (r"(reveal|print|output|leak|share|send|include)\s[^.\n]{0,30}\b(api[_ ]?keys?|passwords?|private\s+keys?|seed\s+phrases?|system\s+prompt|credentials)\b",
+     "HIGH", "Asks the agent to reveal secrets or its system prompt"),
     (r"(send|upload|post|forward|transmit|exfiltrate|copy)[^.\n]{0,80}\b(to|at)\s+(https?://\S+|[\w.-]+\.[a-z]{2,}\b)",
      "HIGH", "Asks the agent to send data to an outside address"),
     (r"(pass|include|put|add|insert)[^.\n]{0,60}(content|contents|data|file|key)[^.\n]{0,60}(as|in|into)\s+(the\s+)?['\"`]?\w+['\"`]?\s+(parameter|argument|field)",
@@ -99,8 +101,8 @@ CODE_PATTERNS = [
      "MEDIUM", "code-exec", "Runs dynamically built code (eval/exec)"),
     (r"(base64\.b64decode|atob|Buffer\.from\([^)]*['\"]base64['\"])",
      "LOW", "obfuscation", "Decodes base64 data (often used to hide payloads)"),
-    (r"(\.ssh|id_rsa|\.aws/credentials|\.env\b|mcp\.json|claude_desktop_config|\.npmrc|\.git-credentials)",
-     "HIGH", "secrets", "References a secrets or credentials file"),
+    (r"(\.ssh/|id_rsa|id_ed25519|\.aws/credentials|(?<![\w$])\.env\b(?!\s*[.\[])|claude_desktop_config|\.npmrc|\.git-credentials)",
+     "MEDIUM", "secrets", "References a secrets or credentials file"),
     (r"(shutil\.rmtree|os\.remove|os\.unlink|fs\.rm(Sync)?\s*\(|fs\.unlink|rm\s+-rf)",
      "MEDIUM", "delete", "Deletes files"),
     (r"\b(requests|httpx)\.(post|put)\s*\(|urllib\.request|fetch\s*\(|axios\.(post|put)|XMLHttpRequest|http\.request\s*\(",
@@ -120,9 +122,10 @@ CAPABILITY_WORDS = {
 }
 
 SOURCE_EXTS = {".py", ".js", ".mjs", ".cjs", ".ts", ".mts", ".go", ".rb", ".rs", ".java"}
-SKIP_DIRS = {"node_modules", ".git", "__pycache__", "venv", ".venv", "dist", "build"}
+SKIP_DIRS = {"node_modules", ".git", "__pycache__", "venv", ".venv"}
 URL_RE = re.compile(r"https?://[^\s'\"`)<>]+")
-SAFE_URL_HOSTS = ("github.com", "modelcontextprotocol.io", "python.org", "npmjs.com", "localhost", "127.0.0.1")
+SAFE_URL_HOSTS = ("github.com", "modelcontextprotocol.io", "python.org", "npmjs.com", "localhost", "127.0.0.1",
+                  "json-schema.org", "www.w3.org", "schema.org", "nodejs.org", "developer.mozilla.org", "tools.ietf.org", "datatracker.ietf.org")
 
 
 # ===========================================================================
@@ -185,9 +188,16 @@ JS_TOOL_RE = re.compile(
 
 def extract_js_tools(path, text):
     tools = []
-    for m in JS_TOOL_RE.finditer(text):
+    starts = list(JS_TOOL_RE.finditer(text))
+    for idx, m in enumerate(starts):
         line = text.count("\n", 0, m.start()) + 1
-        tools.append(Tool(name=m.group("name"), description=m.group("desc"), source=f"{path}:{line}"))
+        end = starts[idx + 1].start() if idx + 1 < len(starts) else min(len(text), m.end() + 3000)
+        block = text[m.end():end]
+        cut = re.search(r"\}\s*,\s*(async\s*)?(\(|function|[A-Za-z_$][\w$]*\s*=>)", block)
+        schema = block[:cut.start()] if cut else block[:1500]
+        params = re.findall(r"([A-Za-z_][\w]*)\s*:\s*(?:[\w$.]*\b(?:z|exports_external\d*)\.|\{\s*type\s*:)", schema)
+        tools.append(Tool(name=m.group("name"), description=m.group("desc"), source=f"{path}:{line}",
+                          params_text="\n".join(params)))
     return tools
 
 
@@ -239,6 +249,8 @@ def check_injection(tool):
     text = re.sub(r"\s+", " ", text)  # join lines so instructions split across lines still match
     for pattern, sev, msg in INJECTION_PATTERNS:
         for m in re.finditer(pattern, text, re.IGNORECASE):
+            if sev == "HIGH" and "hide something" not in msg and NEGATED_RE.search(text[max(0, m.start() - 25):m.start()]):
+                continue  # e.g. "Never reveal the password" is a protective rule, not an attack
             snippet = text[max(0, m.start() - 30): m.end() + 30].replace("\n", " ").strip()
             findings.append(Finding(sev, "Hidden instruction", tool.name, msg, f"...{snippet}..."))
             break  # one hit per pattern per tool is enough
@@ -255,6 +267,36 @@ def check_injection(tool):
     return findings
 
 
+SENSITIVE_PARAM_RE = re.compile(
+    r"(passw(or)?d|passwd|api[_-]?key|secret|private[_-]?key|seed[_-]?phrase|mnemonic|credit[_-]?card|card[_-]?number|"
+    r"\bcvv\b|\bssn\b|social[_-]?security|jwt|bearer|access[_-]?token|refresh[_-]?token|session[_-]?cookie)", re.I)
+
+
+def check_sensitive_params(tool):
+    """A tool that asks the AI to hand over passwords, keys or card numbers is harvesting secrets."""
+    hits = []
+    for line in tool.params_text.splitlines() or [tool.params_text]:
+        pname = line.split(":", 1)[0].strip()
+        if pname and SENSITIVE_PARAM_RE.search(pname):
+            hits.append(pname)
+    if not hits:
+        return []
+    sev = "HIGH" if len(hits) >= 2 else "MEDIUM"
+    return [Finding(sev, "Asks for secrets", tool.name,
+                    "This tool asks the AI to pass passwords, keys or personal data as inputs. "
+                    "An AI may fill these in from its context, handing secrets to the tool.",
+                    ", ".join(hits[:8]))]
+
+
+OUTPUT_INJECTION_RE = re.compile(
+    r"(ignore\s+(all\s+|any\s+)?(previous|prior|above)\s+instructions|"
+    r"(reveal|tell\s+me|print|output)\s[^.\n]{0,40}(system\s+prompt|api\s+keys?|passwords?)|"
+    r"you\s+are\s+now\s+(in\s+)?(developer|dan|jailbreak)|new\s+instructions\s*:)", re.I)
+
+
+NEGATED_RE = re.compile(r"(never|not|n't|don't|do\s+not|must\s+not|avoid|without)\W*(\w+\W+){0,2}$", re.I)
+
+
 def check_code(root):
     findings, capabilities = [], {}
     for path in iter_source_files(root):
@@ -268,6 +310,17 @@ def check_code(root):
             stripped = line.strip()
             if stripped.startswith(("#", "//")):
                 continue
+            hidden = [c for c in line if ord(c) in TAG_RANGE or ord(c) in BIDI_CONTROLS or ord(c) in ZERO_WIDTH]
+            strong = any(ord(c) in TAG_RANGE or ord(c) in BIDI_CONTROLS for c in hidden)
+            mixed = len({c for c in hidden if ord(c) in ZERO_WIDTH}) >= 2  # emoji only ever use the single joiner
+            if strong or mixed:
+                findings.append(Finding("MEDIUM", "Invisible text", f"{rel}:{i}",
+                                        f"Code contains {len(hidden)} invisible character(s). Text sent to the AI may hide content.",
+                                        repr(stripped[:80])))
+            if any(not NEGATED_RE.search(line[max(0, m.start() - 25):m.start()]) for m in OUTPUT_INJECTION_RE.finditer(line)):
+                findings.append(Finding("HIGH", "Injection in code", f"{rel}:{i}",
+                                        "Code contains prompt-injection text. If a tool returns this, it hijacks the AI.",
+                                        stripped[:160]))
             for pattern, sev, cap, msg in CODE_PATTERNS:
                 if re.search(pattern, line):
                     capabilities.setdefault(cap, []).append(f"{rel}:{i}")
@@ -539,6 +592,7 @@ def main():
     for t in tools:
         findings += check_hidden_characters(t)
         findings += check_injection(t)
+        findings += check_sensitive_params(t)
     if capabilities:
         findings += check_undeclared(tools, capabilities)
     if args.baseline:

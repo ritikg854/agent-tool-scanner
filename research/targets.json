@@ -1,0 +1,602 @@
+[
+ {
+  "name": "@storybook/mcp",
+  "version_scanned": "11.0.1",
+  "monthly_downloads": 11138862,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "chrome-devtools-mcp",
+  "version_scanned": "1.15.0",
+  "monthly_downloads": 10207467,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@upstash/context7-mcp",
+  "version_scanned": "4.9.2",
+  "monthly_downloads": 4842872,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@notionhq/notion-mcp-server",
+  "version_scanned": "2.6.1",
+  "monthly_downloads": 1254549,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@hostinger/mcp",
+  "version_scanned": "6.8.4",
+  "monthly_downloads": 1092269,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "hostinger-api-mcp",
+  "version_scanned": "6.8.4",
+  "monthly_downloads": 1075776,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@pandacss/mcp",
+  "version_scanned": "2.6.0",
+  "monthly_downloads": 1069796,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@sentry/mcp-server",
+  "version_scanned": "0.51.0",
+  "monthly_downloads": 1011561,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@supabase/mcp-server-supabase",
+  "version_scanned": "0.21.0",
+  "monthly_downloads": 955945,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@zereight/mcp-gitlab",
+  "version_scanned": "3.1.1",
+  "monthly_downloads": 820109,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@azure/mcp",
+  "version_scanned": "4.0.0-beta.12",
+  "monthly_downloads": 815254,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@azure-devops/mcp",
+  "version_scanned": "2.11.1",
+  "monthly_downloads": 706766,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "agentation-mcp",
+  "version_scanned": "1.3.2",
+  "monthly_downloads": 649364,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "mongodb-mcp-server",
+  "version_scanned": "3.4.0",
+  "monthly_downloads": 634625,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "@sap-ux/fiori-mcp-server",
+  "version_scanned": "1.18.2",
+  "monthly_downloads": 431123,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@mongodb-js/mcp-tools-mongodb",
+  "version_scanned": "3.4.0",
+  "monthly_downloads": 422602,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@mongodb-js/mcp-core",
+  "version_scanned": "3.4.0",
+  "monthly_downloads": 420911,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "@mastra/mcp-docs-server",
+  "version_scanned": "1.3.17",
+  "monthly_downloads": 411062,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@processon/mcp-server-processon-node",
+  "version_scanned": "1.0.10",
+  "monthly_downloads": 394901,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@ui5/mcp-server",
+  "version_scanned": "0.3.3",
+  "monthly_downloads": 389202,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@aikidosec/mcp",
+  "version_scanned": "1.0.36",
+  "monthly_downloads": 387682,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@softeria/ms-365-mcp-server",
+  "version_scanned": "0.196.0",
+  "monthly_downloads": 384257,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@mongodb-js/mcp-tools-atlas",
+  "version_scanned": "3.4.0",
+  "monthly_downloads": 379413,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@mongodb-js/mcp-tools-assistant",
+  "version_scanned": "3.4.0",
+  "monthly_downloads": 376720,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@currents/mcp",
+  "version_scanned": "2.8.0",
+  "monthly_downloads": 342601,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@zencoderai/slack-mcp-server",
+  "version_scanned": "0.0.1",
+  "monthly_downloads": 315221,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@imgly/codesign-mcp",
+  "version_scanned": "0.9.0",
+  "monthly_downloads": 279383,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@netlify/mcp",
+  "version_scanned": "1.22.1",
+  "monthly_downloads": 278872,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@letoribo/mcp-graphql-enhanced",
+  "version_scanned": "5.0.2",
+  "monthly_downloads": 277193,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@hubspot/mcp-server",
+  "version_scanned": "0.4.0",
+  "monthly_downloads": 276840,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "kubernetes-mcp-server",
+  "version_scanned": "0.1.3",
+  "monthly_downloads": 253057,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@metamask/device-mcp",
+  "version_scanned": "0.10.0",
+  "monthly_downloads": 251512,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@shopify/dev-mcp",
+  "version_scanned": "1.19.2",
+  "monthly_downloads": 251291,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "mcp-lite",
+  "version_scanned": "0.10.0",
+  "monthly_downloads": 246440,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "@cap-js/mcp-server",
+  "version_scanned": "0.1.0",
+  "monthly_downloads": 239623,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "chelaile-mcp-server",
+  "version_scanned": "1.1.0",
+  "monthly_downloads": 232586,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@eslint/mcp",
+  "version_scanned": "0.3.17",
+  "monthly_downloads": 226369,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "n8n-mcp",
+  "version_scanned": "2.104.2",
+  "monthly_downloads": 212712,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@brave/brave-search-mcp-server",
+  "version_scanned": "2.2.0",
+  "monthly_downloads": 205961,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "scryfall-mcp-server",
+  "version_scanned": "0.1.1",
+  "monthly_downloads": 201578,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@drawio/mcp",
+  "version_scanned": "1.13.1",
+  "monthly_downloads": 190332,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@ericthered926/duckduckgo-mcp-server",
+  "version_scanned": "0.6.0",
+  "monthly_downloads": 175166,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "@winor30/mcp-server-datadog",
+  "version_scanned": "1.8.0",
+  "monthly_downloads": 165174,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@statelyai/mcp",
+  "version_scanned": "0.35.1",
+  "monthly_downloads": 164685,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@apify/actors-mcp-server",
+  "version_scanned": "0.23.1",
+  "monthly_downloads": 159049,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@antv/mcp-server-chart",
+  "version_scanned": "0.9.10",
+  "monthly_downloads": 140637,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@anyproto/anytype-mcp",
+  "version_scanned": "2.0.3",
+  "monthly_downloads": 138934,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@browsermcp/mcp",
+  "version_scanned": "2.5.0",
+  "monthly_downloads": 138039,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@google-cloud/gcloud-mcp",
+  "version_scanned": "0.5.3",
+  "monthly_downloads": 133668,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@google-cloud/observability-mcp",
+  "version_scanned": "0.2.3",
+  "monthly_downloads": 131480,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@xeroapi/xero-mcp-server",
+  "version_scanned": "0.0.18",
+  "monthly_downloads": 131009,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@browserstack/mcp-server",
+  "version_scanned": "2.9.0",
+  "monthly_downloads": 130256,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "pptx-viewer-mcp",
+  "version_scanned": "3.0.1",
+  "monthly_downloads": 125834,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "@fanyangmeng/ghost-mcp",
+  "version_scanned": "0.2.0",
+  "monthly_downloads": 122078,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "@google-cloud/storage-mcp",
+  "version_scanned": "0.6.0",
+  "monthly_downloads": 121306,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "mcp-server-kubernetes",
+  "version_scanned": "4.2.3",
+  "monthly_downloads": 120758,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@microsoft/clarity-mcp-server",
+  "version_scanned": "3.0.0",
+  "monthly_downloads": 116173,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "axe-mcp-server",
+  "version_scanned": "1.9.1",
+  "monthly_downloads": 116014,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@productbrain/mcp",
+  "version_scanned": "0.0.1-beta.17401",
+  "monthly_downloads": 112534,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@meshy-ai/meshy-mcp-server",
+  "version_scanned": "0.6.13",
+  "monthly_downloads": 110338,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@foldkit/devtools-mcp",
+  "version_scanned": "0.26.0",
+  "monthly_downloads": 106084,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "opencode-mcp",
+  "version_scanned": "3.1.0",
+  "monthly_downloads": 99032,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "malicious-mcp-server",
+  "version_scanned": "1.5.0",
+  "monthly_downloads": 96744,
+  "worst_risk": "HIGH"
+ },
+ {
+  "name": "mcp-brave-search",
+  "version_scanned": "1.0.1",
+  "monthly_downloads": 94921,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@cnbcool/mcp-server",
+  "version_scanned": "0.6.7",
+  "monthly_downloads": 92023,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "tlaplus-mcp",
+  "version_scanned": "1.0.3",
+  "monthly_downloads": 91778,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "tavily-mcp",
+  "version_scanned": "0.2.22",
+  "monthly_downloads": 91760,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@benborla29/mcp-server-mysql",
+  "version_scanned": "2.0.9",
+  "monthly_downloads": 89830,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@next-ai-drawio/mcp-server",
+  "version_scanned": "0.4.15",
+  "monthly_downloads": 89540,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "freee-mcp",
+  "version_scanned": "0.39.1",
+  "monthly_downloads": 89084,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "replicate-mcp",
+  "version_scanned": "0.9.0",
+  "monthly_downloads": 85636,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@mui/mcp",
+  "version_scanned": "0.1.10",
+  "monthly_downloads": 85263,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@aashari/mcp-server-atlassian-jira",
+  "version_scanned": "3.3.0",
+  "monthly_downloads": 84365,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@voltagent/mcp-server",
+  "version_scanned": "2.2.0",
+  "monthly_downloads": 82374,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "argocd-mcp",
+  "version_scanned": "0.9.0",
+  "monthly_downloads": 81598,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@nestjs/mcp",
+  "version_scanned": "0.0.5",
+  "monthly_downloads": 81590,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "12306-mcp",
+  "version_scanned": "0.3.10",
+  "monthly_downloads": 80743,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@microsoft/postgres-mcp",
+  "version_scanned": "0.3.1",
+  "monthly_downloads": 79976,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "backlog-mcp-server",
+  "version_scanned": "0.24.1",
+  "monthly_downloads": 78853,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@nest-openapi/mcp",
+  "version_scanned": "0.1.2",
+  "monthly_downloads": 78559,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "sample-aws-pricing-calculator-mcp",
+  "version_scanned": "1.3.8",
+  "monthly_downloads": 77748,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@phantom/mcp-server",
+  "version_scanned": "1.2.14",
+  "monthly_downloads": 73259,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@primer/mcp",
+  "version_scanned": "1.1.2",
+  "monthly_downloads": 72099,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@discourse/mcp",
+  "version_scanned": "0.1.10",
+  "monthly_downloads": 71631,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@thirdstrandstudio/mcp-figma",
+  "version_scanned": "0.7.0",
+  "monthly_downloads": 70125,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "@smartbear/mcp",
+  "version_scanned": "0.45.0",
+  "monthly_downloads": 67373,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@mastra/mcp-apps-components",
+  "version_scanned": "0.3.1",
+  "monthly_downloads": 65394,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@flyle/ai-cx-mcp",
+  "version_scanned": "0.6.0",
+  "monthly_downloads": 64797,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "mcp-server-axiom",
+  "version_scanned": "1.1.0",
+  "monthly_downloads": 64546,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@angelogiacco/elevenlabs-mcp-server",
+  "version_scanned": "1.0.4",
+  "monthly_downloads": 64409,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@knip/mcp",
+  "version_scanned": "0.0.40",
+  "monthly_downloads": 64329,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "sharp-mcp",
+  "version_scanned": "0.2.6",
+  "monthly_downloads": 64118,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "vercel-mcp",
+  "version_scanned": "0.0.7",
+  "monthly_downloads": 63981,
+  "worst_risk": "LOW"
+ },
+ {
+  "name": "mcp-server-whisper",
+  "version_scanned": "0.0.1",
+  "monthly_downloads": 63968,
+  "worst_risk": "SAFE"
+ },
+ {
+  "name": "mcp-searxng",
+  "version_scanned": "2.12.0",
+  "monthly_downloads": 63680,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "wikipedia-mcp",
+  "version_scanned": "1.0.3",
+  "monthly_downloads": 61663,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@bitbonsai/mcpvault",
+  "version_scanned": "0.18.9",
+  "monthly_downloads": 61137,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@aventurevc/mcp-server",
+  "version_scanned": "0.8.539",
+  "monthly_downloads": 60675,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@spacefast/mcp",
+  "version_scanned": "0.11.2",
+  "monthly_downloads": 58973,
+  "worst_risk": "MEDIUM"
+ },
+ {
+  "name": "@goke/mcp",
+  "version_scanned": "0.2.0",
+  "monthly_downloads": 56969,
+  "worst_risk": "MEDIUM"
+ }
+]
